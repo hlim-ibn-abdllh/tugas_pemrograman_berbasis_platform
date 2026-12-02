@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Tugas | CRUD dengan API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Daftar Tugas</h1>
+      <p id="summary" class="summary" role="status"></p>
+    </header>
+
+    <form id="task-form" class="task-form" novalidate>
+      <label for="title" class="visually-hidden">Nama tugas</label>
+      <input id="title" name="title" type="text" maxlength="100" placeholder="Tulis tugas baru..." autocomplete="off" required>
+      <button type="submit" id="submit-btn" class="btn primary">Tambah tugas</button>
+      <button type="button" id="cancel-btn" class="btn" hidden>Batal</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tugas">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-filter="active" aria-pressed="false">Belum selesai</button>
+        <button type="button" class="chip" data-filter="done" aria-pressed="false">Selesai</button>
+      </div>
+      <button type="button" id="reload-btn" class="btn">Muat ulang</button>
+    </div>
+
+    <p id="list-status" class="status" role="status"></p>
+    <ul id="task-list" class="task-list"></ul>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
